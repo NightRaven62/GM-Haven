@@ -1,0 +1,122 @@
+GM Notes App - Learning + Building Roadmap (Electron)
+======================================================
+
+This guide outlines the steps for building your GM Notes App in Electron while learning as you go.
+
+------------------------------------------------------
+Phase 1 — Core Electron Basics
+------------------------------------------------------
+Goal: Get a window open with a simple HTML page inside.
+
+1. Learn how Electron works:
+   - Electron Quick Start Guide: https://www.electronjs.org/docs/latest/tutorial/quick-start
+   - Traversy Media Crash Course (YouTube): https://www.youtube.com/watch?v=kN1Czs0m1SU
+
+2. Build:
+   - Create main.js → controls your app.
+   - Create index.html → displays text.
+   - Run `npm start` and see your app window.
+
+Understand:
+- The difference between main process (controls the app) and renderer process (controls the UI).
+- How Electron launches HTML in a desktop window.
+
+------------------------------------------------------
+Phase 2 — Notes UI
+------------------------------------------------------
+Goal: Add a text editor and buttons to your window.
+
+1. Learn HTML + CSS basics (if you need a refresher):
+   - MDN HTML Guide: https://developer.mozilla.org/en-US/docs/Learn/HTML
+   - MDN CSS Guide: https://developer.mozilla.org/en-US/docs/Learn/CSS
+
+2. Build:
+   - Add a <textarea> in index.html.
+   - Add buttons: Save, Export to PDF, Generate NPC.
+   - Style it with CSS.
+
+Understand:
+- How to structure your app’s interface.
+- How to connect buttons → JavaScript functions.
+
+------------------------------------------------------
+Phase 3 — Saving Notes
+------------------------------------------------------
+Goal: Save notes locally so they aren’t lost when you close the app.
+
+1. Learn Node.js filesystem basics:
+   - Node.js FS Docs: https://nodejs.org/api/fs.html
+
+2. Build:
+   - In renderer.js, grab text from <textarea>.
+   - Use fs.writeFileSync() to save as .txt or .json.
+   - Add "Load Notes" so you can open saved files.
+
+Understand:
+- How desktop apps read/write files.
+- JSON vs. plain text storage.
+
+------------------------------------------------------
+Phase 4 — Export to PDF
+------------------------------------------------------
+Goal: Turn notes into a printable PDF.
+
+1. Learn PDF libraries for Node.js:
+   - pdfkit docs: https://pdfkit.org/docs/getting_started.html
+
+2. Build:
+   - Install pdfkit (npm install pdfkit).
+   - On "Export" click, grab text and write into a .pdf.
+
+Understand:
+- How your app can create documents dynamically.
+- Basics of working with external libraries.
+
+------------------------------------------------------
+Phase 5 — NPC Generator (Fun Add-on)
+------------------------------------------------------
+Goal: Add randomness for flavor.
+
+1. Learn JavaScript basics (arrays + random):
+   - MDN JS Guide: https://developer.mozilla.org/en-US/docs/Learn/JavaScript
+
+2. Build:
+   - Make arrays: names, quirks, motivations.
+   - On button click → pick random values → append to notes.
+
+Understand:
+- Random generation in JavaScript.
+- How to inject content into your UI.
+
+------------------------------------------------------
+Phase 6 — Packaging the App
+------------------------------------------------------
+Goal: Make your app installable on your computer.
+
+1. Learn Electron Builder basics:
+   - Electron Builder Docs: https://www.electron.build/
+
+2. Build:
+   - Install electron-builder.
+   - Add build config in package.json.
+   - Run build → get .exe or .app.
+
+Understand:
+- How to turn your dev project into a real program.
+
+------------------------------------------------------
+Phase 7 — Iteration & Expansion
+------------------------------------------------------
+Once you’re comfortable:
+- Add campaign folders (Campaign 1 → Session Notes).
+- Add Markdown support for nicer notes.
+- Add search functionality.
+- Eventually: sync across devices.
+
+------------------------------------------------------
+Study Tip:
+------------------------------------------------------
+At each step, don’t just copy-paste. Ask yourself:
+- What does this function do?
+- Can I rewrite this part in my own words?
+- What happens if I change this line?
